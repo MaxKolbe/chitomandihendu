@@ -19,7 +19,7 @@
 
 ## 2. Decisions agreed with the owner
 
-1. **One page with continuous scrolling.** The eight sections sit on one page with stable anchor IDs and deep links (`/#gallery`). The router and template pages are removed.
+1. **One page with continuous scrolling.** The seven sections (Hymns removed 2026-12-06) sit on one page with stable anchor IDs and deep links (`/#gallery`). The router and template pages are removed.
 2. **The carousel has five photos**: `carousel-01` to `carousel-05`, in file order. This replaces the spec's original "exactly four".
 3. **Photos are used as supplied.** The owner converts and optimizes the images before putting them in `src/assets/images`. There is no resize script and no originals folder in the repo.
 4. **Colors.** "Wine red" means `burgundy`. The `gray` token is renamed `dark-brown`. The tokens are `burgundy`, `blush`, `ivory`, `dark-brown` and `olive`.
@@ -36,8 +36,10 @@ src/
   App.tsx                    // SiteShell + sections rendered from config
   index.css                  // Tailwind import, @theme tokens, fonts, base styles
   config/
-    sections.ts              // the 8 { id, label, Component } entries, in spec order (single source)
+    sections.ts              // the 7 { id, label, Component } entries, in spec order (single source)
     carousel.ts              // 5 photos: import, alt text, objectPosition
+    story.ts                 // Our Story entries ({ heading, body })
+    orderOfService.ts        // order of service items, with the two hymns
     wedding.ts               // ceremony start (3pm WAT, 19 Dec 2026) and date label
   hooks/
     useActiveSection.ts      // scroll-position tracking (rAF-throttled); the last section activates at the page bottom
@@ -50,9 +52,10 @@ src/
     Section.tsx              // <section id> wrapper with its heading
     Placeholder.tsx          // clearly marked stand-in for unagreed content
     Countdown.tsx            // live days/hours/mins/secs countdown, then an ended message
+    FlowerIcon.tsx           // burgundy flower bullet (Order Of Service)
   sections/
     Welcome.tsx  OurStory.tsx  WeddingProgram.tsx  OrderOfService.tsx
-    Hymns.tsx    WellWishes.tsx  SupportUs.tsx     Gallery.tsx
+    WellWishes.tsx  SupportUs.tsx  Gallery.tsx
   assets/images/             // owner-supplied photos and logo
 ```
 
@@ -114,8 +117,8 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | M1 | [x] | Welcome | `feat: implement welcome page` | Built 2026-12-06 to setup.md §9.1, awaiting the owner's review and commit. Carousel shows the heading only; welcome text, date, live countdown to 3pm WAT (then "IT'S HAPPENING NOW!"), and a "Discover our story" link to `#our-story`. |
 | M2 | [x] | Our Story | `feat: implement our story page` | Built 2026-12-06 to setup.md §9.2, awaiting the owner's review and commit. Data-driven `{ heading, body }` entries in `config/story.ts`; one lorem ipsum entry until the real story arrives (blocker 10). |
 | M3 | [ ] | Wedding Program | `feat: implement wedding program page` | Awaiting owner requirements |
-| M4 | [ ] | Order Of Service | `feat: implement order of service page` | Awaiting owner requirements |
-| M5 | [ ] | Hymns | `feat: implement hymns page` | Awaiting owner requirements. No hymn texts are made up. |
+| M4 | [x] | Order Of Service | `feat: implement order of service page` | Built 2026-12-06 to setup.md §9.4, awaiting the owner's review and commit. Nine items with burgundy flower bullets; First Hymn and Recessional Hymn show their verses (refrain in full once). Includes removing the Hymns section. |
+| M5 | — | ~~Hymns~~ | — | **Removed 2026-12-06:** the hymns live in Order Of Service (M4). |
 | M6 | [ ] | Well wishes | `feat: implement well wishes page` | Awaiting owner requirements. Whether it needs a backend or data storage is decided with the owner first. |
 | M7 | [ ] | Support us | `feat: implement support us page` | Awaiting owner requirements. No payment integration is assumed and no financial secrets go in client code. |
 | M8 | [ ] | Gallery | `feat: implement gallery page` | Awaiting owner requirements. It links to the **event-specific** GuestDrop album (URL needed). It does not pull in guest uploads. |
@@ -144,7 +147,7 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | 2 | **Optimized logo export.** The source is 2000×2000 but it displays small. Export at about 2× its display size. | M0 / M9 |
 | 3 | ~~Alt text and focal point for each carousel photo~~. **Resolved 2026-12-06:** the owner delegated these to the coding agent, and the values in `config/carousel.ts` are final. | Done |
 | 4 | ~~Sign-off on the color palette~~. **Resolved 2026-12-06:** the current palette is confirmed. | Done |
-| 5 | Content and requirements for each of the 8 pages. **M1 recorded in setup.md §9.1.** | Before each of M1–M8 |
+| 5 | Content and requirements for each of the 7 pages. **M1 recorded in setup.md §9.1.** | Before each of M1–M8 |
 | 6 | The event-specific GuestDrop album URL, and a check of its plan limits | M8 |
 | 7 | Whether printed QR codes use `/gallery` or `/#gallery` | Before anything is printed |
 | 8 | Domain and Cloudflare Pages hosting confirmation | M10 |
@@ -159,3 +162,4 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | 2026-12-05 | M0 | Removed router/template; theme tokens + self-hosted fonts; `SiteShell` (split/single column), `Carousel`, `Menu`, `SectionNav`, `Logo`, `useActiveSection`; 8 placeholder sections | `lint` and `build` pass. 28 automated headless-Chrome checks against `vite preview` pass at 1440×900, 1024×768, 844×390, 390×844 and 360×740: sticky carousel, menu open/Esc/focus return, link navigation + active state + hash, heading clearance, last section active, deep link `/#gallery`, autoplay + next button, no horizontal overflow, reduced motion, no console errors | Not tested on a real phone or in Safari/Firefox. Photos and logo are full resolution (blockers 1–2), so no Lighthouse run yet. Photo alt texts are provisional | M1 Welcome: requirements discussion |
 | 2026-12-06 | M1 | Carousel overlay reduced to the `<h1>` title (arrows shown on short viewports again, lighter shade). New `config/wedding.ts` and `Countdown`. `Welcome` section with text, date, countdown and "Discover our story" link. Lining figures for the date and countdown. Follow-up: paragraphs and the countdown set in Raleway, countdown spread across the full width, "Discover our story" without an underline and with a ▾ glyph | `lint` and `build` pass. Headless-Chrome checks (mock clock) pass: countdown value identical in Africa/Lagos, America/New_York and Asia/Tokyo; ticks once per second; switches to "IT'S HAPPENING NOW!" exactly at 3pm WAT and shows it on later visits; CTA scrolls to Our Story clear of the sticky header and sets hash and active state; at 1440×900, 1024×768, 390×844, 360×740 and 844×390 the countdown fits, the title sits above the dots, arrows don't hit the title, and there's no horizontal overflow; no console errors. M0 regression suite still passes | Not tested on a real phone or in Safari/Firefox. Photos and logo are still full resolution (blockers 1–2) | M2 Our Story: requirements discussion |
 | 2026-12-06 | M2 | `config/story.ts` with a list of `{ heading, body }` entries (one lorem ipsum entry); `OurStory` renders each entry as a small Raleway heading + paragraph; placeholder box removed | `lint` and `build` pass. Headless Chrome at 1440×900 and 360×740: Raleway heading and paragraph, one entry, no overflow; M0 regression suite passes | Lorem ipsum until the real story arrives (blocker 10) | M3 Wedding Program: requirements discussion |
+| 2026-12-06 | M4 | Hymns section removed (config, file, docs: 7 sections now). `config/orderOfService.ts` with 9 items and 2 hymns; `FlowerIcon`; `OrderOfService` renders flower-bulleted items, hymn title, numbered verses, refrain once in full; hanging indent for wrapped hymn lines; Raleway italic added for the refrain | `lint` and `build` pass. Headless Chrome at 1440×900 and 360×740: 9 items / 9 flowers, both hymns, 3 refrain labels, Hymns gone from nav, real italic loaded, no overflow. M0 regression suite passes (retargeted from Hymns to Order Of Service) | M3 Wedding Program still awaiting requirements | M3 Wedding Program, or M6 Well wishes |

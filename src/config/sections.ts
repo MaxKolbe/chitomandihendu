@@ -3,7 +3,6 @@ import Welcome from "@/sections/Welcome";
 import OurStory from "@/sections/OurStory";
 import WeddingProgram from "@/sections/WeddingProgram";
 import OrderOfService from "@/sections/OrderOfService";
-import Hymns from "@/sections/Hymns";
 import WellWishes from "@/sections/WellWishes";
 import SupportUs from "@/sections/SupportUs";
 import Gallery from "@/sections/Gallery";
@@ -22,7 +21,6 @@ export const sections: readonly SiteSection[] = [
   { id: "our-story", label: "Our Story", Component: OurStory },
   { id: "wedding-program", label: "Wedding Program", Component: WeddingProgram },
   { id: "order-of-service", label: "Order Of Service", Component: OrderOfService },
-  { id: "hymns", label: "Hymns", Component: Hymns },
   { id: "well-wishes", label: "Well wishes", Component: WellWishes },
   { id: "support-us", label: "Support us", Component: SupportUs },
   { id: "gallery", label: "Gallery", Component: Gallery },

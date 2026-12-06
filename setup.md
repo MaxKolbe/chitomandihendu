@@ -10,7 +10,7 @@ Build a beautiful, fast, responsive wedding website using the existing React + V
 
 - Read this entire document and inspect the existing repository, including its dependencies, configuration, assets, conventions, and Git status, before making changes.
 - Work from the existing React + Vite setup. Do not scaffold a replacement project or overwrite unrelated work.
-- First create a separate `plan.md` based on this specification. Include the shared foundation and all eight pages as distinct implementation milestones with proposed commit messages, dependencies, acceptance criteria, and progress checkboxes.
+- First create a separate `plan.md` based on this specification. Include the shared foundation and all pages (originally eight, now seven) as distinct implementation milestones with proposed commit messages, dependencies, acceptance criteria, and progress checkboxes.
 - Do not implement all pages at once. Present the initial plan for review, then implement the agreed foundation and proceed page by page in collaboration with the owner.
 - Before implementing each page, discuss its content, layout, assets, interactions, and responsive behavior with the owner. Record the agreed requirements in the corresponding section of `setup.md` and update `plan.md` before coding.
 - Do not invent wedding details, names beyond the project title, dates, venues, bank details, stories, hymns, or finalized copy. Clearly label temporary placeholders.
@@ -64,7 +64,7 @@ Elegant, romantic, editorial wedding design. Use the selected wedding photograph
 
 ## 5. Site structure and navigation
 
-The website has eight named pages/sections in this exact order:
+The website has seven named pages/sections in this exact order (originally eight; **Hymns was removed on 2026-12-06** and its hymns moved into Order Of Service):
 
 | # | Label | Proposed section ID |
 | --- | --- | --- |
@@ -72,12 +72,11 @@ The website has eight named pages/sections in this exact order:
 | 2 | Our Story | `our-story` |
 | 3 | Wedding Program | `wedding-program` |
 | 4 | Order Of Service | `order-of-service` |
-| 5 | Hymns | `hymns` |
-| 6 | Well wishes | `well-wishes` |
-| 7 | Support us | `support-us` |
-| 8 | Gallery | `gallery` |
+| 5 | Well wishes | `well-wishes` |
+| 6 | Support us | `support-us` |
+| 7 | Gallery | `gallery` |
 
-**Initial architecture assumption:** implement these as eight independently maintained React page/section components in one continuous scrolling experience, rather than eight separate route transitions. This matches the requested scroll behavior and active-section navigation. Confirm this interpretation with the owner when reviewing the plan. You might have to tweak the project structure a bit. Use stable anchor IDs and support deep links such as `/#gallery`. If separate URL routes are preferred, revise the plan before implementing the navigation; do not add a router unnecessarily.
+**Initial architecture assumption:** implement these as independently maintained React page/section components in one continuous scrolling experience, rather than separate route transitions. This matches the requested scroll behavior and active-section navigation. Confirm this interpretation with the owner when reviewing the plan. You might have to tweak the project structure a bit. Use stable anchor IDs and support deep links such as `/#gallery`. If separate URL routes are preferred, revise the plan before implementing the navigation; do not add a router unnecessarily.
 
 **Agreed (2026-12-05):** One page with continuous scrolling and anchor deep links (`/#gallery`). Remove the template's `react-router-dom` setup and its pages (Home/About/Contact/NotFound).
 
@@ -131,7 +130,7 @@ Use a split-screen layout consisting of two panels:
 - Retain the hamburger menu at the top-left. It must remain accessible during scrolling, for example through the sticky header.
 - Place the logo at the right of the header, opposite the hamburger.
 - Once the visitor scrolls beyond the initial carousel area, display a sticky top navigation bar containing the section links and an obvious active-section indicator.
-- On smaller screens, allow the navigation links to scroll horizontally rather than squeezing eight labels into the viewport. Keep the active link visible when practical.
+- On smaller screens, allow the navigation links to scroll horizontally rather than squeezing all the labels into the viewport. Keep the active link visible when practical.
 - Track the active section as the user scrolls (for example, via Intersection Observer) and update it when a navigation item is selected. Ensure the final section can become active near the bottom of the document.
 - Choose responsive breakpoints based on available viewport width and orientation, not device labels alone. Use the split layout only when there is enough space for both panels; narrow landscape phones may use the single-column fallback.
 
@@ -148,7 +147,7 @@ Use a split-screen layout consisting of two panels:
 
 ### 6.4 Menu and accessibility
 
-- Hamburger menu opens a navigation panel with all eight destinations. Exact visual treatment is to be agreed.
+- Hamburger menu opens a navigation panel with all seven destinations. Exact visual treatment is to be agreed.
 - Support keyboard navigation, Escape to close, visible focus, descriptive accessible names, and appropriate expanded/active states.
 - Use semantic landmarks, one primary page heading, logical section headings, and descriptive photo alt text.
 - Respect `prefers-reduced-motion` for decorative animations and smooth scrolling.
@@ -217,11 +216,18 @@ The sections below are intentionally empty. Populate each only after the owner p
 
 ### 9.4 Order Of Service
 
-<!-- Awaiting owner requirements. -->
+**Agreed with the owner (2026-12-06).** This section also holds the hymns, which replaces the separate Hymns page.
+
+- A list of the order of service, in this order: Opening Prayer; Songs of Worship; Bridal Entry; First Hymn; Sermon; Vows, Joining & Blessing; Signing of Marriage Certificate; Announcement/Closing; Recessional Hymn.
+- Each item has a **simple flower icon in burgundy** as its bullet point, followed by the item's name.
+- Two items also show their hymn under the name: a small uppercase hymn title (same style as the Our Story headings), then the numbered verses, one line per hymn line. Wrapped lines get a hanging indent so each hymn line stays distinct on phones.
+  - **First Hymn: "God, Give Us Christian Homes"**, 4 verses.
+  - **Recessional Hymn: "To God Be the Glory"**, 3 verses. The refrain is printed in full (italic) after verse 1, and shown as "Refrain" after verses 2 and 3.
+- The item names and hymn texts are exactly as supplied by the owner. They live in `src/config/orderOfService.ts` (a list of items, each with an optional hymn), so changes need no layout code.
 
 ### 9.5 Hymns
 
-<!-- Awaiting owner requirements. -->
+**Removed (2026-12-06).** The hymns are part of Order Of Service (§9.4). This number is kept so the other sections keep their references.
 
 ### 9.6 Well wishes
 
@@ -246,7 +252,6 @@ Use this as the starting sequence for `plan.md`, not as authorization to impleme
 | Our Story | `feat: implement our story page` |
 | Wedding Program | `feat: implement wedding program page` |
 | Order Of Service | `feat: implement order of service page` |
-| Hymns | `feat: implement hymns page` |
 | Well wishes | `feat: implement well wishes page` |
 | Support us | `feat: implement support us page` |
 | Gallery | `feat: implement gallery page` |
@@ -259,7 +264,7 @@ The initial shell may contain empty, clearly marked section anchors for testing 
 
 A page milestone is complete when its agreed requirements are implemented, it integrates with the shared navigation and theme, it works in landscape and portrait layouts, applicable interactions and accessibility checks pass, the production build passes, and its focused commit is created. Record any unverified behavior or outstanding decisions in `plan.md`.
 
-The website is release-ready when all eight milestones are complete, real content and selected photos have replaced placeholders, the carousel and navigation work across viewport sizes, external links and GuestDrop are tested, production hosting and HTTPS are verified, and no unexpected paid dependencies are required.
+The website is release-ready when all page milestones are complete, real content and selected photos have replaced placeholders, the carousel and navigation work across viewport sizes, external links and GuestDrop are tested, production hosting and HTTPS are verified, and no unexpected paid dependencies are required.
 
 ## 12. Immediate next action
 
