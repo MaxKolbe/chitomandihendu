@@ -203,7 +203,13 @@ The sections below are intentionally empty. Populate each only after the owner p
 
 ### 9.2 Our Story
 
-<!-- Awaiting owner requirements. -->
+**Agreed with the owner (2026-12-06).**
+
+- The real story text isn't available yet. Until it is, the section shows **lorem ipsum placeholder text**.
+- Under the "Our Story" section heading there is **one entry**: a small heading followed by one paragraph. Both are lorem ipsum for now. The entry fills the section's space; there is no placeholder box.
+- The text is kept in a data file, `src/config/story.ts`, as a list of `{ heading, body }` entries, separate from the layout. To publish the real story, replace the text there. If it arrives as a Q&A, add one entry per question (question → `heading`, answer → `body`). The section renders every entry in order with consistent spacing, and no code changes are needed.
+- Small heading style: Raleway, bold, small uppercase with wide letter spacing, in burgundy (matching the Welcome date). Paragraph style: the standard paragraph text (Raleway).
+- **Before launch:** replace the lorem ipsum with the real story (tracked as a blocker in `plan.md`).
 
 ### 9.3 Wedding Program
 

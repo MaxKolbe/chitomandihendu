@@ -112,7 +112,7 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | # | Status | Page | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | M1 | [x] | Welcome | `feat: implement welcome page` | Built 2026-12-06 to setup.md §9.1, awaiting the owner's review and commit. Carousel shows the heading only; welcome text, date, live countdown to 3pm WAT (then "IT'S HAPPENING NOW!"), and a "Discover our story" link to `#our-story`. |
-| M2 | [ ] | Our Story | `feat: implement our story page` | Awaiting owner requirements |
+| M2 | [x] | Our Story | `feat: implement our story page` | Built 2026-12-06 to setup.md §9.2, awaiting the owner's review and commit. Data-driven `{ heading, body }` entries in `config/story.ts`; one lorem ipsum entry until the real story arrives (blocker 10). |
 | M3 | [ ] | Wedding Program | `feat: implement wedding program page` | Awaiting owner requirements |
 | M4 | [ ] | Order Of Service | `feat: implement order of service page` | Awaiting owner requirements |
 | M5 | [ ] | Hymns | `feat: implement hymns page` | Awaiting owner requirements. No hymn texts are made up. |
@@ -145,10 +145,11 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | 3 | ~~Alt text and focal point for each carousel photo~~. **Resolved 2026-12-06:** the owner delegated these to the coding agent, and the values in `config/carousel.ts` are final. | Done |
 | 4 | ~~Sign-off on the color palette~~. **Resolved 2026-12-06:** the current palette is confirmed. | Done |
 | 5 | Content and requirements for each of the 8 pages. **M1 recorded in setup.md §9.1.** | Before each of M1–M8 |
-| 9 | ~~Wedding date, start time, time zone and the after-the-moment text~~. **Resolved 2026-12-06:** Saturday 19 December 2026, 3:00 pm WAT; afterwards show "IT'S HAPPENING NOW!". | Done |
 | 6 | The event-specific GuestDrop album URL, and a check of its plan limits | M8 |
 | 7 | Whether printed QR codes use `/gallery` or `/#gallery` | Before anything is printed |
 | 8 | Domain and Cloudflare Pages hosting confirmation | M10 |
+| 9 | ~~Wedding date, start time, time zone and the after-the-moment text~~. **Resolved 2026-12-06:** Saturday 19 December 2026, 3:00 pm WAT; afterwards show "IT'S HAPPENING NOW!". | Done |
+| 10 | **Real Our Story text** to replace the lorem ipsum in `config/story.ts` (one entry, or one per question if it's a Q&A) | Before launch |
 
 ## 7. Progress log
 
@@ -157,3 +158,4 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | 2026-12-05 | Planning | Created `plan.md`; recorded the agreed decisions in `setup.md` | n/a | Blockers listed above | M0, once the owner has reviewed this plan |
 | 2026-12-05 | M0 | Removed router/template; theme tokens + self-hosted fonts; `SiteShell` (split/single column), `Carousel`, `Menu`, `SectionNav`, `Logo`, `useActiveSection`; 8 placeholder sections | `lint` and `build` pass. 28 automated headless-Chrome checks against `vite preview` pass at 1440×900, 1024×768, 844×390, 390×844 and 360×740: sticky carousel, menu open/Esc/focus return, link navigation + active state + hash, heading clearance, last section active, deep link `/#gallery`, autoplay + next button, no horizontal overflow, reduced motion, no console errors | Not tested on a real phone or in Safari/Firefox. Photos and logo are full resolution (blockers 1–2), so no Lighthouse run yet. Photo alt texts are provisional | M1 Welcome: requirements discussion |
 | 2026-12-06 | M1 | Carousel overlay reduced to the `<h1>` title (arrows shown on short viewports again, lighter shade). New `config/wedding.ts` and `Countdown`. `Welcome` section with text, date, countdown and "Discover our story" link. Lining figures for the date and countdown. Follow-up: paragraphs and the countdown set in Raleway, countdown spread across the full width, "Discover our story" without an underline and with a ▾ glyph | `lint` and `build` pass. Headless-Chrome checks (mock clock) pass: countdown value identical in Africa/Lagos, America/New_York and Asia/Tokyo; ticks once per second; switches to "IT'S HAPPENING NOW!" exactly at 3pm WAT and shows it on later visits; CTA scrolls to Our Story clear of the sticky header and sets hash and active state; at 1440×900, 1024×768, 390×844, 360×740 and 844×390 the countdown fits, the title sits above the dots, arrows don't hit the title, and there's no horizontal overflow; no console errors. M0 regression suite still passes | Not tested on a real phone or in Safari/Firefox. Photos and logo are still full resolution (blockers 1–2) | M2 Our Story: requirements discussion |
+| 2026-12-06 | M2 | `config/story.ts` with a list of `{ heading, body }` entries (one lorem ipsum entry); `OurStory` renders each entry as a small Raleway heading + paragraph; placeholder box removed | `lint` and `build` pass. Headless Chrome at 1440×900 and 360×740: Raleway heading and paragraph, one entry, no overflow; M0 regression suite passes | Lorem ipsum until the real story arrives (blocker 10) | M3 Wedding Program: requirements discussion |
