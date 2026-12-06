@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Split-screen layout only when there is room for both panels (setup.md §6). */
+@custom-variant wide (@media (min-width: 64rem) and (orientation: landscape));
+
+/* Provisional palette (setup.md §4). Change colours here only. */
+@theme {
+  --color-burgundy: #641521;
+  --color-blush: #e8c4c4;
+  --color-ivory: #fffff0;
+  --color-dark-brown: #1a1717;
+  --color-olive: #3f482b;
+
+  --font-heading: "Parisienne", cursive;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    /* Keeps headings clear of the sticky header + section nav (narrow layout). */
+    scroll-padding-top: 7.5rem;
+    scroll-behavior: smooth;
+
+    @variant wide {
+      scroll-padding-top: 2rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-ivory font-body text-dark-brown antialiased;
+    font-size: 1.1875rem;
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-normal leading-tight;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-olive;
+  }
+}
