@@ -40,6 +40,7 @@ src/
     carousel.ts              // 5 photos: import, alt text, objectPosition
     story.ts                 // Our Story entries ({ heading, body })
     orderOfService.ts        // order of service items, with the two hymns
+    gift.ts                  // Support us bank details (placeholders)
     wedding.ts               // ceremony start (3pm WAT, 19 Dec 2026) and date label
   hooks/
     useActiveSection.ts      // scroll-position tracking (rAF-throttled); the last section activates at the page bottom
@@ -49,7 +50,7 @@ src/
     Menu.tsx                 // hamburger button + native <dialog> panel (focus trap, Esc, focus return)
     SectionNav.tsx           // sticky top nav that scrolls horizontally (narrow layout only)
     Logo.tsx                 // logo image; placed by SiteShell (carousel top right on wide, header right on narrow)
-    Section.tsx              // <section id> wrapper with its heading
+    Section.tsx              // <section id> wrapper with its heading (or ownHeading for custom ones)
     Placeholder.tsx          // clearly marked stand-in for unagreed content
     Countdown.tsx            // live days/hours/mins/secs countdown, then an ended message
     FlowerIcon.tsx           // burgundy flower bullet (Order Of Service)
@@ -120,7 +121,7 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | M4 | [x] | Order Of Service | `feat: implement order of service page` | Built 2026-12-06 to setup.md §9.4, awaiting the owner's review and commit. Nine items with burgundy flower bullets; First Hymn and Recessional Hymn show their verses (refrain in full once). Includes removing the Hymns section. |
 | M5 | — | ~~Hymns~~ | — | **Removed 2026-12-06:** the hymns live in Order Of Service (M4). |
 | M6 | [ ] | Well wishes | `feat: implement well wishes page` | Awaiting owner requirements. Whether it needs a backend or data storage is decided with the owner first. |
-| M7 | [ ] | Support us | `feat: implement support us page` | Awaiting owner requirements. No payment integration is assumed and no financial secrets go in client code. |
+| M7 | [x] | Support us | `feat: implement support us page` | Built 2026-12-06 to setup.md §9.7, awaiting the owner's review and commit. "With Grateful Hearts" with heart ornament, olive Cormorant message, divider, white bank card (placeholder details, copy button with "Copied!"), sign-off. No payment integration. Real bank details are blocker 11. |
 | M8 | [ ] | Gallery | `feat: implement gallery page` | Awaiting owner requirements. It links to the **event-specific** GuestDrop album (URL needed). It does not pull in guest uploads. |
 
 **Acceptance criteria for every page:** the agreed requirements are implemented; the page uses the shared theme and navigation; it works in both the wide and narrow layouts; any temporary text is clearly marked as a placeholder; the accessibility checks for its interactions pass; `lint` and `build` pass; it has its own commit.
@@ -153,6 +154,7 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | 8 | Domain and Cloudflare Pages hosting confirmation | M10 |
 | 9 | ~~Wedding date, start time, time zone and the after-the-moment text~~. **Resolved 2026-12-06:** Saturday 19 December 2026, 3:00 pm WAT; afterwards show "IT'S HAPPENING NOW!". | Done |
 | 10 | **Real Our Story text** to replace the lorem ipsum in `config/story.ts` (one entry, or one per question if it's a Q&A) | Before launch |
+| 11 | **Real bank details** (account name, bank, account number) to replace the placeholders in `config/gift.ts` | Before launch |
 
 ## 7. Progress log
 
@@ -163,3 +165,4 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | 2026-12-06 | M1 | Carousel overlay reduced to the `<h1>` title (arrows shown on short viewports again, lighter shade). New `config/wedding.ts` and `Countdown`. `Welcome` section with text, date, countdown and "Discover our story" link. Lining figures for the date and countdown. Follow-up: paragraphs and the countdown set in Raleway, countdown spread across the full width, "Discover our story" without an underline and with a ▾ glyph | `lint` and `build` pass. Headless-Chrome checks (mock clock) pass: countdown value identical in Africa/Lagos, America/New_York and Asia/Tokyo; ticks once per second; switches to "IT'S HAPPENING NOW!" exactly at 3pm WAT and shows it on later visits; CTA scrolls to Our Story clear of the sticky header and sets hash and active state; at 1440×900, 1024×768, 390×844, 360×740 and 844×390 the countdown fits, the title sits above the dots, arrows don't hit the title, and there's no horizontal overflow; no console errors. M0 regression suite still passes | Not tested on a real phone or in Safari/Firefox. Photos and logo are still full resolution (blockers 1–2) | M2 Our Story: requirements discussion |
 | 2026-12-06 | M2 | `config/story.ts` with a list of `{ heading, body }` entries (one lorem ipsum entry); `OurStory` renders each entry as a small Raleway heading + paragraph; placeholder box removed | `lint` and `build` pass. Headless Chrome at 1440×900 and 360×740: Raleway heading and paragraph, one entry, no overflow; M0 regression suite passes | Lorem ipsum until the real story arrives (blocker 10) | M3 Wedding Program: requirements discussion |
 | 2026-12-06 | M4 | Hymns section removed (config, file, docs: 7 sections now). `config/orderOfService.ts` with 9 items and 2 hymns; `FlowerIcon`; `OrderOfService` renders flower-bulleted items, hymn title, numbered verses, refrain once in full; hanging indent for wrapped hymn lines; Raleway italic added for the refrain | `lint` and `build` pass. Headless Chrome at 1440×900 and 360×740: 9 items / 9 flowers, both hymns, 3 refrain labels, Hymns gone from nav, real italic loaded, no overflow. M0 regression suite passes (retargeted from Hymns to Order Of Service) | M3 Wedding Program still awaiting requirements | M3 Wedding Program, or M6 Well wishes |
+| 2026-12-06 | M7 | `Section`/`config/sections.ts` gain `ownHeading`; `config/gift.ts` (placeholders); `SupportUs` with heart ornament, "With Grateful Hearts" `<h2>`, olive Cormorant message, flower divider, white bank card with gift icon and copy button ("Copied!" for 2s, screen-reader status, textarea fallback), sign-off | `lint` and `build` pass. Headless Chrome at 1440×900 and 360×740: single custom `<h2>` labels the section, Cormorant olive message, white/blush card, nav label unchanged, no overflow; clipboard holds `0000000000`, "Copied!" shown and announced, reverts after 2s; menu link lands on the heading with Support us active; no console errors. M0 regression suite passes | Placeholder bank details (blocker 11) | M3 Wedding Program, M6 Well wishes or M8 Gallery |

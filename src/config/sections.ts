@@ -13,6 +13,8 @@ export type SiteSection = {
   /** Navigation label and section heading. */
   label: string;
   Component: ComponentType;
+  /** Set when the section renders its own <h2 id="{id}-heading"> instead of the label. */
+  ownHeading?: boolean;
 };
 
 /** Single source for section order, labels and IDs (setup.md §5). */
@@ -22,7 +24,7 @@ export const sections: readonly SiteSection[] = [
   { id: "wedding-program", label: "Wedding Program", Component: WeddingProgram },
   { id: "order-of-service", label: "Order Of Service", Component: OrderOfService },
   { id: "well-wishes", label: "Well wishes", Component: WellWishes },
-  { id: "support-us", label: "Support us", Component: SupportUs },
+  { id: "support-us", label: "Support us", Component: SupportUs, ownHeading: true },
   { id: "gallery", label: "Gallery", Component: Gallery },
 ];
 

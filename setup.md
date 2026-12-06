@@ -235,7 +235,18 @@ The sections below are intentionally empty. Populate each only after the owner p
 
 ### 9.7 Support us
 
-<!-- Awaiting owner requirements. -->
+**Agreed with the owner (2026-12-06).** An elegant, minimal, centred composition. No payment gateway or backend; it only displays bank details.
+
+- **Heading:** "With Grateful Hearts" in Parisienne, burgundy. It replaces "Support us" as the on-page heading. The menu and nav label stay "Support us". (The section renders its own `<h2 id="support-us-heading">` via `ownHeading` in `config/sections.ts`.)
+- **Ornament:** a subtle botanical heart (heart outline with small olive leaves) above the heading.
+- **Message** (Cormorant Garamond, olive): "Celebrating with you means the world to us. If you would like to contribute towards the beginning of our forever, we would be incredibly grateful."
+- **Divider** below the message: thin blush lines either side of a small flower.
+- **Bank details card:** white, subtle blush border, rounded, soft shadow that deepens slightly on hover. A small gift icon above the heading "A Gift of Love" (Parisienne, burgundy). Details:
+  - Account Name: Account Holder Name *(placeholder)*
+  - Bank: Bank Name *(placeholder)*
+  - Account Number: 0000000000 *(placeholder)*, displayed prominently in burgundy. A **Copy** button copies it and shows **"Copied!"** for 2 seconds; the result is announced to screen readers. If the clipboard is unavailable, it falls back to a hidden-text copy, then shows "Copy failed".
+- **Sign-off:** *With love and appreciation,* (italic) then **Chitom & Ihendu** (burgundy).
+- Placeholder bank details live in `src/config/gift.ts`. They are public by design; no secrets go in client code. **Before launch:** replace them with the real details (blocker in `plan.md`).
 
 ### 9.8 Gallery
 

@@ -5,8 +5,8 @@ import { sections } from "@/config/sections";
 function App() {
   return (
     <SiteShell>
-      {sections.map(({ id, label, Component }) => (
-        <Section key={id} id={id} label={label}>
+      {sections.map(({ id, label, Component, ownHeading }) => (
+        <Section key={id} id={id} label={label} ownHeading={ownHeading}>
           <Component />
         </Section>
       ))}
