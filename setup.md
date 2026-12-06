@@ -36,9 +36,9 @@ Use the existing project's language (TypeScript) and package manager. Inspect th
 
 ### Color palette
 
-Use wine red, blush pink, ivory, dark olive green, and burgundy. The following values are provisional starting points, not final brand colors. Confirm with the owner and adjust centrally as needed.
+Use wine red, blush pink, ivory, dark olive green, and burgundy. **Confirmed by the owner (2026-12-06)** as the final palette. Adjust centrally if it ever changes.
 
-| Token | Color | Suggested hex | Intended role |
+| Token | Color | Hex | Intended role |
 | --- | --- | --- | --- |
 | `burgundy` | Burgundy | `#641521` | Primary accents, links, key actions |
 | `blush` | Blush pink | `#E8C4C4` | Soft backgrounds and decorative accents |
@@ -53,7 +53,8 @@ Define reusable theme tokens in the existing Tailwind/CSS setup. Ensure readable
 ### Typography
 
 - Headings: **Parisienne**, with a cursive fallback.
-- Regular body text: **Cormorant Garamond**, with a serif fallback.
+- Paragraph text (`<p>`) and the countdown: **Raleway**, self-hosted, with a sans-serif fallback (agreed with the owner, 2026-12-06; replaces an earlier Calibri request). Raleway's default numbers vary in height, so the date and countdown use lining figures.
+- Other body text (menu and nav links, labels, buttons): **Cormorant Garamond**, with a serif fallback.
 - Use a consistent type scale and readable body sizes and line heights, including on mobile. Reserve Parisienne for headings rather than long text or dense navigation.
 - Prefer self-hosted, optimized font files if available; otherwise use an efficient font-loading strategy with fallbacks and `font-display: swap`.
 
@@ -138,8 +139,9 @@ Use a split-screen layout consisting of two panels:
 
 - Accept five local photo assets supplied by the owner, in the agreed order.
 - Preserve aspect ratios with intentional cropping and configurable focal positions where necessary.
+- **Agreed (2026-12-06):** the owner delegated the alt text and focal points to the coding agent. The values in `src/config/carousel.ts` are final: descriptive alt text for each photo, and focal points that keep the faces in view (`50% 25%`–`50% 35%`).
 - Reuse the same carousel component across both layouts.
-- **Agreed (2026-12-06):** a fixed text overlay sits at the bottom left of the carousel in both layouts, in white over a dark gradient. The heading "Chitom & Ihendu" (Parisienne, the page's `<h1>`) sits above the paragraph "We’re honoured to celebrate our big day with you. Help us capture every moment with Joy." The text stays put while the photos change. On very short viewports (height ≤ 30rem, e.g. landscape phones) the prev/next arrows are hidden so they don't collide with the text; swipe and the dots still work.
+- **Agreed (2026-12-06):** a fixed text overlay sits at the bottom left of the carousel in both layouts, in white over a dark gradient. **Superseded by M1 (§9.1): the paragraph is removed and only the heading remains, moved down to where the paragraph was.** The heading "Chitom & Ihendu" (Parisienne, the page's `<h1>`) sits above the paragraph "We’re honoured to celebrate our big day with you. Help us capture every moment with Joy." The text stays put while the photos change.
 - Proposed controls: subtle previous/next controls, five position indicators, and touch swipe if straightforward to implement.
 - **Agreed (2026-12-05):** the carousel crossfades to the next slide on a timer, indefinitely. **There is no pause button**, by the owner's decision. This deliberately departs from the WCAG 2.2.2 recommendation. Under `prefers-reduced-motion` it keeps advancing but swaps slides without the fade. The interval and exact crop are still to be confirmed.
 - Prioritize the first visible image and defer loading other images where appropriate without causing blank transitions.
@@ -178,7 +180,26 @@ The sections below are intentionally empty. Populate each only after the owner p
 
 ### 9.1 Welcome
 
-<!-- Awaiting owner requirements. -->
+**Agreed with the owner (2026-12-06).**
+
+**Carousel overlay change**
+- Remove the paragraph from the carousel overlay. Only the heading "Chitom & Ihendu" remains (still the page `<h1>`), moved down to sit where the paragraph was, at the bottom left above the dots.
+
+**Welcome section content, in this order**
+1. The section heading "Welcome" (unchanged, from the shared `Section` wrapper).
+2. This text, word for word:
+   > By God's grace, two hearts have found their home in each other. We invite you to celebrate with us as we begin this beautiful journey together.
+3. **The wedding date**, shown as "Saturday, 19th December 2026". The ceremony starts at **3:00 pm West Africa Time (WAT, UTC+1)**, and the countdown targets that exact moment (`2026-12-19T15:00:00+01:00`), so it's correct for visitors in any time zone. The label is fixed text, not formatted per locale, so it never shows a different date for visitors abroad.
+4. **A countdown** to the wedding, showing days, hours, minutes and seconds:
+   - Each value shows as two digits, laid out as `00   00   00   00`, with the four groups spread across the full width of the section (space between them). Days may need three digits if the date is more than 99 days away.
+   - Each number has a small label underneath: Days, Hours, Mins, Secs (short, so four columns fit a 360px phone).
+   - It updates every second. It uses lining, tabular figures, so the digits sit on one baseline and don't jitter as they change.
+   - Accessibility: screen readers aren't sent an update every second. The countdown has a readable label, e.g. "Countdown to the wedding: 12 days, 4 hours…".
+   - Once the moment has passed, the countdown is replaced by the text **"IT'S HAPPENING NOW!"**. This happens live if the page is open at 3:00 pm WAT, and on any later visit.
+5. **A "Discover our story" call to action**: a simple, text-style link with no underline, followed by a ▾ (`&#9662;`) glyph, that scrolls to Our Story (`#our-story`). It uses the same smooth scrolling and active-section behaviour as the navigation links.
+
+**Not included:** venue details, RSVP and any other copy. Nothing beyond the items above is added without the owner's approval.
+
 
 ### 9.2 Our Story
 

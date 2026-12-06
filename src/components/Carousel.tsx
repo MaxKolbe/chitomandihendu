@@ -78,8 +78,8 @@ export default function Carousel({ photos, interval, label, children }: Carousel
         );
       })}
 
-      {/* Bottom shade keeps the overlay text and controls readable on light photos. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-dark-brown/75 via-dark-brown/30 to-transparent" />
+      {/* Bottom shade keeps the overlay title and controls readable on light photos. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-dark-brown/65 via-dark-brown/20 to-transparent" />
 
       {children}
 
@@ -121,7 +121,7 @@ function ArrowButton({
       type="button"
       onClick={onClick}
       aria-label={isNext ? "Next photo" : "Previous photo"}
-      className={`absolute top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full [@media(max-height:30rem)]:hidden bg-ivory/25 text-ivory backdrop-blur-sm transition-colors hover:bg-ivory/45 ${
+      className={`absolute top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-ivory/25 text-ivory backdrop-blur-sm transition-colors hover:bg-ivory/45 ${
         isNext ? "right-3" : "left-3"
       }`}
     >

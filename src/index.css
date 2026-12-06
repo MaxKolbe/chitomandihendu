@@ -3,7 +3,7 @@
 /* Split-screen layout only when there is room for both panels (setup.md §6). */
 @custom-variant wide (@media (min-width: 64rem) and (orientation: landscape));
 
-/* Provisional palette (setup.md §4). Change colours here only. */
+/* Confirmed palette (setup.md §4). Change colours here only. */
 @theme {
   --color-burgundy: #641521;
   --color-blush: #e8c4c4;
@@ -13,6 +13,8 @@
 
   --font-heading: "Parisienne", cursive;
   --font-body: "Cormorant Garamond", Georgia, serif;
+  /* Paragraph text and the countdown (self-hosted Raleway). */
+  --font-text: "Raleway", "Segoe UI", Arial, sans-serif;
 }
 
 @layer base {
@@ -34,6 +36,10 @@
     @apply bg-ivory font-body text-dark-brown antialiased;
     font-size: 1.1875rem;
     line-height: 1.7;
+  }
+
+  p {
+    font-family: var(--font-text);
   }
 
   h1,

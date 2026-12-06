@@ -37,7 +37,8 @@ src/
   index.css                  // Tailwind import, @theme tokens, fonts, base styles
   config/
     sections.ts              // the 8 { id, label, Component } entries, in spec order (single source)
-    carousel.ts              // 5 photos: import, alt text (placeholder, marked), objectPosition
+    carousel.ts              // 5 photos: import, alt text, objectPosition
+    wedding.ts               // ceremony start (3pm WAT, 19 Dec 2026) and date label
   hooks/
     useActiveSection.ts      // scroll-position tracking (rAF-throttled); the last section activates at the page bottom
   components/
@@ -48,6 +49,7 @@ src/
     Logo.tsx                 // logo image; placed by SiteShell (carousel top right on wide, header right on narrow)
     Section.tsx              // <section id> wrapper with its heading
     Placeholder.tsx          // clearly marked stand-in for unagreed content
+    Countdown.tsx            // live days/hours/mins/secs countdown, then an ended message
   sections/
     Welcome.tsx  OurStory.tsx  WeddingProgram.tsx  OrderOfService.tsx
     Hymns.tsx    WellWishes.tsx  SupportUs.tsx     Gallery.tsx
@@ -65,10 +67,10 @@ src/
 | Topic | Proposal |
 | --- | --- |
 | Split breakpoint | `@custom-variant wide (@media (min-width: 64rem) and (orientation: landscape))`. Adjust after visual review. |
-| Fonts | Self-hosted with `@fontsource/parisienne` (400) and `@fontsource/cormorant-garamond` (400, 400 italic, 600), using `font-display: swap`. This adds 2 small packages; the alternative is downloading the woff2 files by hand. |
-| Colors | `burgundy #641521`, `blush #E8C4C4`, `ivory #FFFFF0`, `dark-brown #1a1717`, `olive #3F482B`. These stay provisional until the owner signs off. Text contrast on blush and ivory will be checked. |
+| Fonts | Self-hosted with `@fontsource/parisienne` (400), `@fontsource/cormorant-garamond` (400, 400 italic, 600) and `@fontsource/raleway` (400, 700), using `font-display: swap`. Paragraphs and the countdown use Raleway. |
+| Colors | **Confirmed (2026-12-06):** `burgundy #641521`, `blush #E8C4C4`, `ivory #FFFFF0`, `dark-brown #1a1717`, `olive #3F482B`. |
 | Carousel timing | Advances every ~6 s with a ~1.2 s crossfade (both adjustable). Under `prefers-reduced-motion` it keeps advancing but swaps slides without the fade. |
-| Carousel controls | Subtle prev/next buttons, 5 dot indicators and swipe using pointer events (no library). Arrows are hidden when the viewport is ≤ 30rem tall so they don't collide with the title overlay. Keep or remove these after visual review. |
+| Carousel controls | Subtle prev/next buttons, 5 dot indicators and swipe using pointer events (no library). Keep or remove these after visual review. |
 | Image loading | The first slide loads eagerly with `fetchpriority="high"`. The others are requested once the first has loaded, and autoplay waits until the next photo is ready, so no slide is blank during a transition. The carousel container fixes the size (no layout shift), and the crop uses `object-fit: cover` with a focal point for each photo in `config/carousel.ts`. |
 | Logo crop | The logo PNG has about 20% empty margin; `Logo.tsx` crops it with CSS. If the re-export is trimmed, change the `w-[165%]` scale to `w-full`. |
 | Accessibility note | WCAG 2.2.2 recommends a pause control for content that moves on its own. The owner chose no pause button, and this is recorded as an accepted decision. |
@@ -109,7 +111,7 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 
 | # | Status | Page | Commit | Notes |
 | --- | --- | --- | --- | --- |
-| M1 | [ ] | Welcome | `feat: implement welcome page` | Awaiting owner requirements |
+| M1 | [x] | Welcome | `feat: implement welcome page` | Built 2026-12-06 to setup.md §9.1, awaiting the owner's review and commit. Carousel shows the heading only; welcome text, date, live countdown to 3pm WAT (then "IT'S HAPPENING NOW!"), and a "Discover our story" link to `#our-story`. |
 | M2 | [ ] | Our Story | `feat: implement our story page` | Awaiting owner requirements |
 | M3 | [ ] | Wedding Program | `feat: implement wedding program page` | Awaiting owner requirements |
 | M4 | [ ] | Order Of Service | `feat: implement order of service page` | Awaiting owner requirements |
@@ -140,9 +142,10 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | --- | --- | --- |
 | 1 | **Optimized photo exports.** The current carousel files are full resolution (4480px wide, up to 7 MB each). On mobile data they will miss the LCP and Lighthouse targets. Re-export at about 1600–2000px on the long side, aiming for roughly 200–400 KB each. | Before M9 (M0 can use the current files) |
 | 2 | **Optimized logo export.** The source is 2000×2000 but it displays small. Export at about 2× its display size. | M0 / M9 |
-| 3 | Alt text and a preferred crop or focal point for each carousel photo | M0 (placeholders until then) |
-| 4 | Sign-off on the color palette | M0 review |
-| 5 | Content and requirements for each of the 8 pages | Before each of M1–M8 |
+| 3 | ~~Alt text and focal point for each carousel photo~~. **Resolved 2026-12-06:** the owner delegated these to the coding agent, and the values in `config/carousel.ts` are final. | Done |
+| 4 | ~~Sign-off on the color palette~~. **Resolved 2026-12-06:** the current palette is confirmed. | Done |
+| 5 | Content and requirements for each of the 8 pages. **M1 recorded in setup.md §9.1.** | Before each of M1–M8 |
+| 9 | ~~Wedding date, start time, time zone and the after-the-moment text~~. **Resolved 2026-12-06:** Saturday 19 December 2026, 3:00 pm WAT; afterwards show "IT'S HAPPENING NOW!". | Done |
 | 6 | The event-specific GuestDrop album URL, and a check of its plan limits | M8 |
 | 7 | Whether printed QR codes use `/gallery` or `/#gallery` | Before anything is printed |
 | 8 | Domain and Cloudflare Pages hosting confirmation | M10 |
@@ -153,3 +156,4 @@ Each page milestone depends on **M0** and on the **owner's agreed requirements b
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-05 | Planning | Created `plan.md`; recorded the agreed decisions in `setup.md` | n/a | Blockers listed above | M0, once the owner has reviewed this plan |
 | 2026-12-05 | M0 | Removed router/template; theme tokens + self-hosted fonts; `SiteShell` (split/single column), `Carousel`, `Menu`, `SectionNav`, `Logo`, `useActiveSection`; 8 placeholder sections | `lint` and `build` pass. 28 automated headless-Chrome checks against `vite preview` pass at 1440×900, 1024×768, 844×390, 390×844 and 360×740: sticky carousel, menu open/Esc/focus return, link navigation + active state + hash, heading clearance, last section active, deep link `/#gallery`, autoplay + next button, no horizontal overflow, reduced motion, no console errors | Not tested on a real phone or in Safari/Firefox. Photos and logo are full resolution (blockers 1–2), so no Lighthouse run yet. Photo alt texts are provisional | M1 Welcome: requirements discussion |
+| 2026-12-06 | M1 | Carousel overlay reduced to the `<h1>` title (arrows shown on short viewports again, lighter shade). New `config/wedding.ts` and `Countdown`. `Welcome` section with text, date, countdown and "Discover our story" link. Lining figures for the date and countdown. Follow-up: paragraphs and the countdown set in Raleway, countdown spread across the full width, "Discover our story" without an underline and with a ▾ glyph | `lint` and `build` pass. Headless-Chrome checks (mock clock) pass: countdown value identical in Africa/Lagos, America/New_York and Asia/Tokyo; ticks once per second; switches to "IT'S HAPPENING NOW!" exactly at 3pm WAT and shows it on later visits; CTA scrolls to Our Story clear of the sticky header and sets hash and active state; at 1440×900, 1024×768, 390×844, 360×740 and 844×390 the countdown fits, the title sits above the dots, arrows don't hit the title, and there's no horizontal overflow; no console errors. M0 regression suite still passes | Not tested on a real phone or in Safari/Firefox. Photos and logo are still full resolution (blockers 1–2) | M2 Our Story: requirements discussion |

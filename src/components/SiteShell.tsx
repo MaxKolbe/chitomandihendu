@@ -77,15 +77,11 @@ export default function SiteShell({ children }: { children: ReactNode }) {
               <Logo className="size-13" />
             </div>
 
-            {/* pb clears the dot indicators along the bottom edge. */}
+            {/* Title sits just above the dot indicators (pb clears them). */}
             <div className="absolute inset-x-0 bottom-0 px-6 pb-12 text-white sm:px-10 wide:px-12 wide:pb-16">
               <h1 className="font-heading text-4xl drop-shadow-sm sm:text-6xl wide:text-7xl [@media(max-height:30rem)]:text-4xl">
                 Chitom &amp; Ihendu
               </h1>
-              <p className="mt-3 max-w-md text-lg leading-snug text-white/90 drop-shadow-sm wide:text-xl [@media(max-height:30rem)]:mt-1 [@media(max-height:30rem)]:max-w-xl [@media(max-height:30rem)]:text-base">
-                We're honoured to celebrate our big day with you. Help us capture every
-                moment with Joy.
-              </p>
             </div>
           </Carousel>
         </div>

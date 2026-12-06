@@ -6,7 +6,7 @@ import photo5 from "@/assets/images/carousel-05.webp";
 
 export type CarouselPhoto = {
   src: string;
-  /** PROVISIONAL alt text describing the photo. Owner to confirm. */
+  /** Descriptive alt text (final, owner-delegated 2026-12-06). */
   alt: string;
   /** CSS object-position: the focal point kept in view when cropped. */
   position: string;
